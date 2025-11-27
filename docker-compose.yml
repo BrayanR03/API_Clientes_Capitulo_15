@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+
+  api_fastapi_project:
+    build: .
+    ports:
+      - "${API_PORT}:8000"
+    depends_on:
+      - bd_mongodb_project
+    networks:
+      - network_project
+  
+  bd_mongodb_project:
+    image: mongo
+    ports:
+      - "${MONGODB_PORT}:27017"
+    environment:
+      MONGODB_URI: ${MONGODB_URI}
+      MONGODB_DB_NAME: ${MONGODB_DB_NAME}
+      MONGO_INITDB_USERNAME: ${MONGODB_USER}
+      MONGO_INITDB_PASSWORD: ${MONGODB_PASSWORD}
+    volumes:
+      - volumen_project:/data/db
+    networks:
+      - network_project
+    
+    
+networks:
+  network_project:
+volumes:
+  volumen_project:

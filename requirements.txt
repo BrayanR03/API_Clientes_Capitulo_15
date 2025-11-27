@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pyjwt
+passlib==1.7.4
+pymongo
+pydantic-settings
+python-multipart
+bcrypt==3.2.2
+pytest
+httpx
