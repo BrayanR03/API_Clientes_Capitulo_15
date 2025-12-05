@@ -80,7 +80,7 @@ async def login(form:OAuth2PasswordRequestForm = Depends()):
     if not verify_password(password_text_plain=form.password,password_hash=username["password"]):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="La contraseña es incorrecta")
     
-    tiempo_expiracion_access_token = datetime.now(timezone.utc)+timedelta(minutes=ACCESS_TOKEN_DURATION)
+    tiempo_expiracion_access_token = datetime.now(timezone.utc)+timedelta(hours=ACCESS_TOKEN_DURATION)
     
     access_token = {
         "sub":username["username"],
