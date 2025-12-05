@@ -12,8 +12,6 @@ class Settings(BaseSettings):
     MONGODB_URI: str
     MONGODB_DB_NAME: str
     MONGODB_PORT: int
-    MONGODB_USER: str
-    MONGODB_PASSWORD: str
 
     class Config:
         env_file = ".env"
